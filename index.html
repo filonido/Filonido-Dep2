@@ -226,7 +226,7 @@ async function startCheckout(){
   try{
     try{ localStorage.setItem("fln_order", JSON.stringify({value: Math.round(PRICE*sel.qty*100)/100})); }catch(e){}
     if(window.flnTrack) flnTrack("InitiateCheckout", {value: PRICE*sel.qty, currency: "EUR"});
-    var stripe = Stripe(pk_test_51UUp6VAcUX6qZXFVmXDvccFspka2GAhhPsxoA5B70a8AjsOwjXJcBWW7RX4FoQj2r0MTSERmPqJydutZHZoZKZtS00kkspROwP);
+    var stripe = Stripe(STRIPE_PUBLISHABLE_KEY);
     var clientSecret = fetch("/api/create-checkout-session", {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify(sel)})
       .then(function(r){ if(!r.ok) throw new Error("server"); return r.json(); })
       .then(function(j){ return j.client_secret; });
