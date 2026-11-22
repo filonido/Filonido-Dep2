@@ -14,7 +14,7 @@ export async function onRequestPost({ request, env }) {
   const params = {
     ui_mode: "form",
     mode,
-    line_items: [{ price: "price_1UV1R6AcUX6qZXFV2cAjH7DX", quantity: qty }], // TODO: sostituisci con il Price ID da 8,99 €
+    line_items: [{ price: price_1UV1R6AcUX6qZXFV2cAjH7DX, quantity: qty }], // TODO: sostituisci con il Price ID da 8,99 €
     billing_address_collection: "required",
     phone_number_collection: { enabled: false },
     automatic_tax: { enabled: false },
