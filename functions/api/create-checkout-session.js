@@ -10,6 +10,10 @@ export async function onRequestPost({ request, env }) {
   const color = COLORS[body.color] ? body.color : "grigio";
   const qty = Math.min(MAX_QTY, Math.max(1, parseInt(body.qty, 10) || 1));
 
+  const h = { "Content-Type": "application/json" };
+  const row = await env.DB.prepare("SELECT qty FROM stock WHERE color = ?").bind(color).first();
+  if (!row || row.qty < qty) return new Response(JSON.stringify({ error: "sold_out" }), { status: 409, headers: h });
+
   const mode = "payment"; // pagamento singolo
   const params = {
     ui_mode: "form",
@@ -23,8 +27,8 @@ export async function onRequestPost({ request, env }) {
     name_collection: { individual: { enabled: true } },
     integration_identifier: "custom_embedded_web_0002",
     return_url: `${env.DOMAIN}/grazie.html?session_id={CHECKOUT_SESSION_ID}`,
-    metadata: { colore: COLORS[color] },
-    payment_intent_data: { metadata: { colore: COLORS[color] } },
+    metadata: { colore: COLORS[color], color, qty: String(qty) },
+    payment_intent_data: { metadata: { colore: COLORS[color], color, qty: String(qty) } },
   };
 
   const res = await fetch("https://api.stripe.com/v1/checkout/sessions", {
@@ -37,7 +41,6 @@ export async function onRequestPost({ request, env }) {
     body: encode(params),
   });
   const session = await res.json();
-  const h = { "Content-Type": "application/json" };
   if (!res.ok) {
     console.error("Stripe error:", JSON.stringify(session));
     return new Response(JSON.stringify({ error: "checkout_failed" }), { status: 500, headers: h });
