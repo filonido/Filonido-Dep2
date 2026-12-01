@@ -77,7 +77,6 @@ footer a{color:#fff}
 .sw button[aria-pressed=true]{box-shadow:0 0 0 3px var(--blue)}
 .qty{display:inline-flex;align-items:center;border:2px solid var(--line);border-radius:12px;background:#fff}.qty button{width:48px;height:46px;border:0;background:none;font:800 22px system-ui,sans-serif;color:var(--blue);cursor:pointer}.qty button:disabled{color:#B8C2DC;cursor:default}.qty output{min-width:34px;text-align:center;font-weight:800;color:var(--navy)}
 .tot{margin-top:12px;font-weight:800;color:var(--navy);font-size:18px}.tot small{font-weight:700;color:var(--mute);font-size:13px}
-.sw button:disabled{opacity:.4;cursor:not-allowed;color:#fff;font:800 18px system-ui,sans-serif}
 </style>
 </head>
 <body>
@@ -193,38 +192,24 @@ var REVIEWS = [];
 })();
 
 // ---- SELEZIONE COLORE E QUANTITÀ ----
-var PRICE = 8.99, MAXQ = 3, STOCK = null;
+var PRICE = 8.99, MAXQ = 3;
 var COLORS = [["grigio","Grigio","#8C8F96"],["nero","Nero","#1E1E22"],["blu","Blu navy","#1F3A73"],["azzurro","Azzurro","#2E9BE6"],["rosso","Rosso","#B3262E"],["viola","Viola","#6B2F7B"]];
 var sel = {color:"grigio", qty:1};
 function euro(n){ return "€" + n.toFixed(2).replace(".", ","); }
-function maxQ(){ return STOCK ? Math.min(MAXQ, STOCK[sel.color]||0) : MAXQ; }
 function renderSel(){
-  var out = STOCK && COLORS.every(function(c){ return !(STOCK[c[0]]>0); });
-  document.querySelectorAll("[data-order]").forEach(function(a){ a.style.display = out ? "none" : ""; });
-  if(out){ document.querySelectorAll(".sel").forEach(function(b){ b.innerHTML = '<div class="tot">Prodotto temporaneamente esaurito</div>'; }); return; }
-  var mq = maxQ(), left = STOCK ? STOCK[sel.color] : 0;
   var nm = COLORS.filter(function(c){return c[0]===sel.color})[0][1];
-  var h = '<div class="sl">Colore: <b>'+nm+'</b>'+(left>0&&left<=5?' · ultimi '+left+' pezzi':'')+'</div><div class="sw">' + COLORS.map(function(c){
-    var no = STOCK && !(STOCK[c[0]]>0);
-    return '<button type="button" data-c="'+c[0]+'" aria-label="'+c[1]+(no?' (esaurito)':'')+'" aria-pressed="'+(c[0]===sel.color)+'" style="background:'+c[2]+'"'+(no?' disabled>✕':'>')+'</button>';
-  }).join("") + '</div><div class="sl">Quantità (massimo '+mq+')</div><div class="qty"><button type="button" data-q="-1" aria-label="Diminuisci" '+(sel.qty<=1?"disabled":"")+'>−</button><output>'+sel.qty+'</output><button type="button" data-q="1" aria-label="Aumenta" '+(sel.qty>=mq?"disabled":"")+'>+</button></div><div class="tot">Totale: '+euro(PRICE*sel.qty)+'</div>';
+  var h = '<div class="sl">Colore: <b>'+nm+'</b></div><div class="sw">' + COLORS.map(function(c){
+    return '<button type="button" data-c="'+c[0]+'" aria-label="'+c[1]+'" aria-pressed="'+(c[0]===sel.color)+'" style="background:'+c[2]+'"></button>';
+  }).join("") + '</div><div class="sl">Quantità (massimo '+MAXQ+')</div><div class="qty"><button type="button" data-q="-1" aria-label="Diminuisci" '+(sel.qty<=1?"disabled":"")+'>−</button><output>'+sel.qty+'</output><button type="button" data-q="1" aria-label="Aumenta" '+(sel.qty>=MAXQ?"disabled":"")+'>+</button></div><div class="tot">Totale: '+euro(PRICE*sel.qty)+' </div>';
   document.querySelectorAll(".sel").forEach(function(b){ b.innerHTML = h; });
 }
 document.addEventListener("click", function(e){
   var b = e.target.closest("[data-c],[data-q]"); if(!b) return;
-  if(b.dataset.c) sel.color = b.dataset.c; else sel.qty += parseInt(b.dataset.q,10);
-  sel.qty = Math.max(1, Math.min(sel.qty, maxQ() || 1));
+  if(b.dataset.c) sel.color = b.dataset.c;
+  else sel.qty = Math.min(MAXQ, Math.max(1, sel.qty + parseInt(b.dataset.q,10)));
   renderSel(); if(started) restartCheckout();
 });
-function loadStock(){
-  return fetch("/api/stock", {cache:"no-store"}).then(function(r){ return r.json(); }).then(function(s){
-    STOCK = s;
-    if(!(STOCK[sel.color]>0)){ var f = COLORS.filter(function(c){ return STOCK[c[0]]>0; })[0]; if(f) sel.color = f[0]; }
-    sel.qty = Math.max(1, Math.min(sel.qty, maxQ() || 1));
-    renderSel();
-  }).catch(function(){});
-}
-renderSel(); loadStock();
+renderSel();
 
 // ---- STRIPE CHECKOUT (form incorporato) ----
 var started = false, form = null;
@@ -243,7 +228,7 @@ async function startCheckout(){
     if(window.flnTrack) flnTrack("InitiateCheckout", {value: PRICE*sel.qty, currency: "EUR"});
     var stripe = Stripe(STRIPE_PUBLISHABLE_KEY);
     var clientSecret = fetch("/api/create-checkout-session", {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify(sel)})
-      .then(function(r){ if(!r.ok) throw new Error(String(r.status)); return r.json(); })
+      .then(function(r){ if(!r.ok) throw new Error("server"); return r.json(); })
       .then(function(j){ return j.client_secret; });
     var checkout = stripe.initCheckoutFormSdk({clientSecret: clientSecret, appearance: appearance});
     form = checkout.createForm({layout:"expanded"});
@@ -258,8 +243,7 @@ async function startCheckout(){
   }catch(e){
     started = false;
     var el = document.getElementById("err");
-    el.textContent = e.message === "409" ? "Questo colore o questa quantità non è più disponibile. Scegli un’altra opzione." : "Non riusciamo a caricare il pagamento. Ricarica la pagina o scrivici a filonidoitalia@gmail.com.";
-    if(e.message === "409") loadStock();
+    el.textContent = "Non riusciamo a caricare il pagamento. Ricarica la pagina o scrivici a filonidoitalia@gmail.com.";
     el.hidden = false;
   }
 }
