@@ -24,7 +24,7 @@ export async function onRequestPost({ request, env }) {
       { price_data: { currency: "eur", unit_amount: SHIPPING_CENTS, product_data: { name: "Spedizione e imballaggio" } }, quantity: 1 },
     ],
     billing_address_collection: "required",
-    phone_number_collection: { enabled: false },
+    phone_number_collection: { enabled: true },
     automatic_tax: { enabled: false },
     submit_type: "auto",
     shipping_address_collection: { allowed_countries: ["IT"] },
