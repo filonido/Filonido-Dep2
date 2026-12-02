@@ -19,13 +19,13 @@ export async function onRequestPost({ request, env }) {
   const cd = s.customer_details || {}, a = sh.address || cd.address || {};
   const addr = [sh.name || cd.name, a.line1, a.line2, [a.postal_code, a.city, a.state].filter(Boolean).join(" "), a.country].filter(Boolean).join(", ");
   const total = (s.amount_total / 100).toFixed(2).replace(".", ",") + " €";
-  const det = `Prodotto: Organizer da viaggio Filonido FLN-001\nColore: ${NAMES[color] || color}\nQuantità: ${qty}\nTotale pagato: ${total}\nOrdine: ${s.id}`;
+  const det = `Prodotto: Organizer da viaggio Filonido FLN-001\nColore: ${NAMES[color] || color}\nQuantità: ${qty}\nSpedizione: 3,99 €\nTotale pagato (spedizione inclusa): ${total}\nOrdine: ${s.id}`;
 
   try {
     await mail(env, env.OWNER_EMAIL, `Nuovo ordine Filonido: ${qty} x ${NAMES[color] || color}`,
       `${upd.meta.changes ? "" : "ATTENZIONE: magazzino insufficiente per questo ordine. Contatta il cliente o rimborsa da Stripe.\n\n"}${det}\n\nCliente: ${cd.name || ""}\nEmail: ${cd.email || ""}\nIndirizzo di spedizione: ${addr}\n\nPezzi rimasti in magazzino (${NAMES[color] || color}): ${row ? row.qty : "?"}`);
     if (cd.email) await mail(env, cd.email, "Conferma del tuo ordine Filonido",
-      `Ciao ${cd.name || ""},\ngrazie per il tuo ordine! Lo abbiamo ricevuto e lo prepareremo per la spedizione.\n\n${det}\nSpedizione a: ${addr}\n\nPuoi restituire il prodotto entro 30 giorni dalla consegna: maggiori informazioni su https://filonido.com/resi.html\nPer qualsiasi domanda scrivici a filonidoitalia@gmail.com.\n\nFilonido, ogni filo ha un nido.`);
+      `Ciao ${cd.name || ""},\ngrazie per il tuo ordine! Lo abbiamo ricevuto e lo prepareremo per la spedizione. La consegna è stimata in 1-2 settimane.\n\n${det}\nSpedizione a: ${addr}\n\nPuoi restituire il prodotto entro 30 giorni dalla consegna: maggiori informazioni su https://filonido.com/resi.html\nPer qualsiasi domanda scrivici a support@filonido.com.\n\nFilonido, ogni filo ha un nido.`);
   } catch (e) { console.error("email error", e); }
   return new Response("ok");
 }
@@ -34,7 +34,7 @@ async function mail(env, to, subject, text) {
   const r = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ from: "Filonido <ordini@filonido.com>", to: [to], reply_to: "filonidoitalia@gmail.com", subject, text }),
+    body: JSON.stringify({ from: "Filonido <noreply@filonido.com>", to: [to], reply_to: "support@filonido.com", subject, text }),
   });
   if (!r.ok) console.error("Resend error", r.status, await r.text());
 }

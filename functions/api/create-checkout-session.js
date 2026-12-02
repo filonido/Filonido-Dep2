@@ -2,13 +2,14 @@
 // Variabili d'ambiente (Cloudflare Pages > Settings > Variables and Secrets):
 //   STRIPE_SECRET_KEY (secret), DOMAIN (es. https://tuodominio.it, senza "/" finale)
 const COLORS = { grigio: "Grigio", nero: "Nero", blu: "Blu navy", azzurro: "Azzurro", rosso: "Rosso", viola: "Viola" };
-const MAX_QTY = 3;
+
+const SHIPPING_CENTS = 399; // spese di spedizione per ordine (3,99 €)
 
 export async function onRequestPost({ request, env }) {
   let body = {};
   try { body = await request.json(); } catch (e) {}
   const color = COLORS[body.color] ? body.color : "grigio";
-  const qty = Math.min(MAX_QTY, Math.max(1, parseInt(body.qty, 10) || 1));
+  const qty = Math.max(1, parseInt(body.qty, 10) || 1); // il limite è la giacenza in magazzino
 
   const h = { "Content-Type": "application/json" };
   const row = await env.DB.prepare("SELECT qty FROM stock WHERE color = ?").bind(color).first();
@@ -18,7 +19,10 @@ export async function onRequestPost({ request, env }) {
   const params = {
     ui_mode: "form",
     mode,
-    line_items: [{ price: "price_1UV1R6AcUX6qZXFV2cAjH7DX", quantity: qty }], // TODO: sostituisci con il Price ID da 8,99 €
+    line_items: [
+      { price: "price_1UV1R6AcUX6qZXFV2cAjH7DX", quantity: qty },
+      { price_data: { currency: "eur", unit_amount: SHIPPING_CENTS, product_data: { name: "Spedizione" } }, quantity: 1 },
+    ],
     billing_address_collection: "required",
     phone_number_collection: { enabled: false },
     automatic_tax: { enabled: false },
