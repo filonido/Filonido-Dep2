@@ -19,7 +19,7 @@ export async function onRequestPost({ request, env }) {
   const cd = s.customer_details || {}, a = sh.address || cd.address || {};
   const addr = [sh.name || cd.name, a.line1, a.line2, [a.postal_code, a.city, a.state].filter(Boolean).join(" "), a.country].filter(Boolean).join(", ");
   const total = (s.amount_total / 100).toFixed(2).replace(".", ",") + " €";
-  const det = `Prodotto: Organizer da viaggio Filonido FLN-001\nColore: ${NAMES[color] || color}\nQuantità: ${qty}\nSpedizione: 3,99 €\nTotale pagato (spedizione inclusa): ${total}\nOrdine: ${s.id}`;
+  const det = `Prodotto: Organizer da viaggio Filonido FLN-001\nColore: ${NAMES[color] || color}\nQuantità: ${qty}\nSpedizione e imballaggio: 3,99 €\nTotale pagato (spedizione e imballaggio inclusi): ${total}\nOrdine: ${s.id}`;
 
   try {
     await mail(env, env.OWNER_EMAIL, `Nuovo ordine Filonido: ${qty} x ${NAMES[color] || color}`,
