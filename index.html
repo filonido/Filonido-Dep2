@@ -80,10 +80,32 @@ footer a{color:#fff}
 .sw button:disabled{opacity:.4;cursor:not-allowed;color:#fff;font:800 18px system-ui,sans-serif}
 h1,h2{font-family:Georgia,"Times New Roman",serif}h2::after{content:"";display:block;width:44px;height:3px;background:var(--gold);margin-top:8px;border-radius:2px}
 .bd{border:1px solid var(--line);border-radius:14px;background:#fff;padding:4px 16px}.bd div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);color:var(--mute);font-weight:700}.bd b{color:var(--navy)}.bd .t{border:0;font-size:19px;color:var(--navy);font-weight:800}
+
+.xmas{display:inline-block;background:#B3262E;color:#fff;font-weight:800;font-size:12px;letter-spacing:.03em;text-transform:uppercase;padding:4px 10px;border-radius:6px;margin-bottom:8px}
+.pr{display:flex;align-items:baseline;gap:12px}
+.disc{color:#CC0C39;font-weight:300;font-size:34px;line-height:1;letter-spacing:-.02em}
+.disc.sm{font-size:17px;font-weight:700;margin-right:2px}
+.was{font-size:14px;color:var(--mute);margin:6px 0 4px}.was s{color:var(--mute)}
+.sticky .p{flex:0 0 auto}.dsm{color:#CC0C39;font-weight:700}
+.fewleft{color:#B12704;font-weight:800;font-size:14px;margin:8px 0 0}
+.g{position:relative;border-radius:16px;border:1px solid var(--line);background:#fff;overflow:hidden;touch-action:pan-y}
+.g .slide{display:none;width:100%;cursor:zoom-in}.g .slide.on{display:block}
+.g .slide img{width:100%;height:auto;object-fit:contain;display:block}
+.gb{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:72px;border:0;background:rgba(255,255,255,.88);color:var(--navy);font:400 40px/1 system-ui,sans-serif;cursor:pointer;display:grid;place-items:center;box-shadow:0 2px 10px rgba(8,38,28,.25);padding:0 0 4px;z-index:2}
+.gb.l{left:0;border-radius:0 12px 12px 0}.gb.r{right:0;border-radius:12px 0 0 12px}
+.gc,.gz{position:absolute;bottom:10px;background:rgba(8,38,28,.72);color:#fff;font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;pointer-events:none;z-index:2}
+.gc{right:10px}.gz{left:10px}
+.lb{position:fixed;inset:0;z-index:100;background:#fff;display:none;flex-direction:column}
+.lb.open{display:flex}
+.lbtop{display:flex;justify-content:space-between;align-items:center;padding:calc(8px + env(safe-area-inset-top,0px)) 12px 8px;border-bottom:1px solid var(--line);font-weight:700;color:var(--navy)}
+.lbtop button,.lbtools button{border:1px solid var(--line);background:#fff;border-radius:10px;min-width:44px;height:44px;font:700 22px system-ui,sans-serif;color:var(--navy);cursor:pointer;padding:0 12px}
+.lbview{position:relative;flex:1;overflow:hidden;touch-action:none;background:#fff}
+.lbview img{position:absolute;left:50%;top:50%;max-width:none;user-select:none;-webkit-user-drag:none;will-change:transform}
+.lbtools{display:flex;justify-content:center;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)}
 </style>
 </head>
 <body>
-<div class="bar">Consegna in 1-2 settimane · Reso entro 30 giorni</div>
+<div class="bar">Consegna in 2-5 giorni lavorativi · Reso entro 14 giorni</div>
 <header><div class="wrap"><img src="assets/logo.png" alt="Filonido" width="85" height="34"><a class="btn sm" href="#ordina" data-order>Ordina</a></div></header>
 
 <main>
@@ -92,31 +114,40 @@ h1,h2{font-family:Georgia,"Times New Roman",serif}h2::after{content:"";display:b
 <p class="lead">L’organizer da viaggio per caricabatterie, power bank e cavi. Tessuto resistente all’acqua, scomparti su misura e tutto sempre in ordine.</p>
 <div class="vid"><video src="assets/video.mp4" poster="assets/poster.jpg" muted loop playsinline autoplay preload="metadata" controls></video></div>
 <div class="buy">
-<div class="price">€8,99</div>
+<div class="xmas">🎄 Offerta di Natale</div>
+<div class="pr"><span class="disc">−35%</span><span class="price">€8,99</span></div>
+<div class="was">Prezzo precedente: <s>€13,83</s> · Risparmi €4,84</div>
 <div class="ok">Disponibile</div>
-<div class="low">Scorte limitate: ordina presto, finché ci sono pezzi disponibili.</div>
 <ul>
 <li class="t">Tessuto resistente all’acqua</li>
 <li class="t">Realizzato con materiale riciclato</li>
-<li class="t">Consegna in 1-2 settimane</li>
+<li class="t">Consegna in 2-5 giorni lavorativi</li>
 <li class="t">Scomparti organizzati per cavi, caricabatterie e power bank</li>
 <li class="t">Chiusura zip scorrevole e cinturino da polso</li>
 <li class="t">Compatto: 19 × 12 × 3,5 cm</li>
 </ul>
 <div class="sel"></div>
 <a class="btn" href="#ordina" data-order>Ordina ora</a>
-<div class="badges"><div><b>🔒</b>Pagamento sicuro</div><div><b>↩</b>Reso entro 30 giorni</div><div><b>💧</b>Resistente all’acqua</div></div>
+<div class="badges"><div><b>🔒</b>Pagamento sicuro</div><div><b>↩</b>Reso entro 14 giorni</div><div><b>💧</b>Resistente all’acqua</div></div>
 </div>
 </div></section>
 
 <section class="alt"><div class="wrap">
 <h2>Addio al groviglio di cavi nello zaino</h2>
 <p style="color:var(--mute);margin-bottom:16px">Caricabatterie, cavi e power bank finiscono sempre mescolati sul fondo della borsa. Filonido dà a ogni accessorio il suo posto, così lo trovi subito, in viaggio, in ufficio o a casa.</p>
-<div class="gal">
-<img src="assets/p4.webp" alt="Organizer Filonido aperto con power bank, cavi e auricolari" width="800" height="800" loading="lazy">
-<img src="assets/p1.webp" alt="Organizer Filonido grigio con cinturino" width="800" height="800" loading="lazy">
-<img src="assets/p5.webp" alt="Acqua che scivola sul tessuto resistente dell’organizer" width="800" height="800" loading="lazy">
-<img src="assets/p2.webp" alt="Organizer Filonido aperto e vari colori" width="800" height="800" loading="lazy">
+<div class="g" id="gal" aria-roledescription="carousel" aria-label="Foto del prodotto">
+<div class="slide on"><img src="assets/g4.jpg" alt="Organizer Filonido aperto con power bank, cavi e auricolari" width="1024" height="1024"></div>
+<div class="slide"><img src="assets/g1.jpg" alt="Organizer Filonido grigio con cinturino" width="1024" height="1024" loading="lazy"></div>
+<div class="slide"><img src="assets/g5.jpg" alt="Acqua che scivola sul tessuto resistente dell’organizer" width="1024" height="1024" loading="lazy"></div>
+<div class="slide"><img src="assets/g2.jpg" alt="Organizer Filonido aperto e vari colori" width="1024" height="1024" loading="lazy"></div>
+<button type="button" class="gb l" aria-label="Foto precedente">‹</button>
+<button type="button" class="gb r" aria-label="Foto successiva">›</button>
+<div class="gz">🔍 Tocca per ingrandire</div><div class="gc"></div>
+</div>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Foto ingrandita">
+<div class="lbtop"><span id="lbn"></span><button type="button" id="lbx" aria-label="Chiudi">✕</button></div>
+<div class="lbview" id="lbv"><img id="lbi" alt=""><button type="button" class="gb l" id="lbp" aria-label="Foto precedente">‹</button><button type="button" class="gb r" id="lbnx" aria-label="Foto successiva">›</button></div>
+<div class="lbtools"><button type="button" id="zo" aria-label="Riduci zoom">−</button><button type="button" id="zr" style="font-size:14px">Reimposta</button><button type="button" id="zi" aria-label="Aumenta zoom">+</button></div>
 </div>
 </div></section>
 
@@ -133,11 +164,11 @@ h1,h2{font-family:Georgia,"Times New Roman",serif}h2::after{content:"";display:b
 <tr><td>Modello</td><td>FLN-001</td></tr>
 <tr><td>Dimensioni</td><td>19 × 12 × 3,5 cm</td></tr>
 <tr><td>Materiale</td><td>Tessuto resistente all’acqua, riciclato</td></tr>
-<tr><td>Consegna</td><td>1-2 settimane</td></tr>
+<tr><td>Consegna</td><td>2-5 giorni lavorativi</td></tr>
 <tr><td>Spedizione e imballaggio</td><td>€3,99 per ordine</td></tr>
 <tr><td>Chiusura</td><td>Zip scorrevole</td></tr>
 </table>
-<img src="assets/p3.webp" alt="Scheda tecnica Filonido modello FLN-001 con dimensioni" width="800" height="800" loading="lazy" style="margin-top:16px;border-radius:16px;border:1px solid var(--line)">
+<img class="zm" src="assets/g3.jpg" alt="Scheda tecnica Filonido modello FLN-001 con dimensioni" width="1024" height="1024" loading="lazy" style="margin-top:16px;border-radius:16px;border:1px solid var(--line);width:100%;height:auto;cursor:zoom-in">
 </div></section>
 
 <section class="alt" id="recensioni" hidden><div class="wrap">
@@ -152,8 +183,8 @@ h1,h2{font-family:Georgia,"Times New Roman",serif}h2::after{content:"";display:b
 <details><summary>È davvero resistente all’acqua?</summary><p>Il tessuto è resistente all’acqua e protegge da spruzzi e gocce. Non è pensato per essere immerso.</p></details>
 <details><summary>Quali sono le dimensioni?</summary><p>19 cm di altezza, 12 cm di larghezza e 3,5 cm di spessore.</p></details>
 <details><summary>Come pago? È sicuro?</summary><p>Il pagamento avviene su Stripe, con crittografia di livello bancario. Non vediamo né conserviamo i dati della tua carta.</p></details>
-<details><summary>Posso restituirlo?</summary><p>Sì. Hai 30 giorni dalla consegna per restituirlo. Leggi la pagina <a href="resi.html">Resi e Rimborsi</a> o scrivici a support@filonido.com.</p></details>
-<details><summary>Spedite in tutta Italia? Quanto costa?</summary><p>Sì, consegniamo in tutta Italia in 1-2 settimane. Spedizione e imballaggio costano €3,99 per ordine e viene mostrata separatamente prima del pagamento.</p></details>
+<details><summary>Posso restituirlo?</summary><p>Sì. Hai 14 giorni dalla consegna per esercitare il diritto di recesso, come previsto dalla legge italiana. Leggi la pagina <a href="resi.html">Resi e Rimborsi</a> o scrivici a support@filonido.com.</p></details>
+<details><summary>Spedite in tutta Italia? Quanto costa?</summary><p>Sì, consegniamo in tutta Italia in 2-5 giorni lavorativi. Spedizione e imballaggio costano €3,99 per ordine e viene mostrata separatamente prima del pagamento.</p></details>
 <details><summary>Di che materiale è fatto?</summary><p>Il tessuto è resistente all’acqua ed è realizzato con materiale riciclato.</p></details>
 <details><summary>Quanti pezzi posso ordinare?</summary><p>Quanti ne vuoi, fino a esaurimento scorte. Scegli colore e quantità prima di pagare.</p></details>
 </div></section>
@@ -176,7 +207,7 @@ h1,h2{font-family:Georgia,"Times New Roman",serif}h2::after{content:"";display:b
 <p style="margin-top:12px;font-size:12px">© 2026 Filonido. Tutti i diritti riservati.</p>
 </div></footer>
 
-<div class="sticky"><div class="p">€8,99</div><a class="btn" href="#ordina" data-order>Ordina ora</a></div>
+<div class="sticky"><div class="p">€8,99<small><b class="dsm">−35%</b> <s>€13,83</s></small></div><a class="btn" href="#ordina" data-order>Ordina ora</a></div>
 
 <script>
 // ---- CONFIGURAZIONE ----
@@ -202,6 +233,7 @@ var REVIEWS = [];
 })();
 
 // ---- SELEZIONE COLORE E QUANTITÀ ----
+var LOW_STOCK = 10; // mostra «Pochi pezzi rimasti» quando i pezzi del colore scelto sono <= questo numero
 var PRICE = 8.99, MAXQ = Infinity, SHIP = 3.99, STOCK = null;
 var COLORS = [["grigio","Grigio","#8C8F96"],["nero","Nero","#1E1E22"],["blu","Blu navy","#1F3A73"],["azzurro","Azzurro","#2E9BE6"],["rosso","Rosso","#B3262E"],["viola","Viola","#6B2F7B"]];
 var sel = {color:"grigio", qty:1};
@@ -213,10 +245,10 @@ function renderSel(){
   if(out){ document.querySelectorAll(".sel").forEach(function(b){ b.innerHTML = '<div class="tot">Prodotto temporaneamente esaurito</div>'; }); return; }
   var mq = maxQ(), left = STOCK ? STOCK[sel.color] : 0;
   var nm = COLORS.filter(function(c){return c[0]===sel.color})[0][1];
-  var h = '<div class="sl">Colore: <b>'+nm+'</b>'+(left>0&&left<=5?' · ultimi '+left+' pezzi':'')+'</div><div class="sw">' + COLORS.map(function(c){
+  var h = '<div class="sl">Colore: <b>'+nm+'</b>'+'</div><div class="sw">' + COLORS.map(function(c){
     var no = STOCK && !(STOCK[c[0]]>0);
     return '<button type="button" data-c="'+c[0]+'" aria-label="'+c[1]+(no?' (esaurito)':'')+'" aria-pressed="'+(c[0]===sel.color)+'" style="background:'+c[2]+'"'+(no?' disabled>✕':'>')+'</button>';
-  }).join("") + '</div><div class="sl">Quantità'+(STOCK?' (disponibili: '+mq+')':'')+'</div><div class="qty"><button type="button" data-q="-1" aria-label="Diminuisci" '+(sel.qty<=1?"disabled":"")+'>−</button><output>'+sel.qty+'</output><button type="button" data-q="1" aria-label="Aumenta" '+(sel.qty>=mq?"disabled":"")+'>+</button></div>';
+  }).join("") + '</div><div class="sl">Quantità'+(STOCK?' (disponibili: '+mq+')':'')+'</div>'+(STOCK&&left>0&&left<=LOW_STOCK?'<div class="fewleft">🔥 Pochi pezzi rimasti: affrettati!</div>':'')+'<div class="qty"><button type="button" data-q="-1" aria-label="Diminuisci" '+(sel.qty<=1?"disabled":"")+'>−</button><output>'+sel.qty+'</output><button type="button" data-q="1" aria-label="Aumenta" '+(sel.qty>=mq?"disabled":"")+'>+</button></div>';
   var sub = PRICE*sel.qty;
   var t1 = '<div class="tot">Prodotti: '+euro(sub)+'</div>';
   var t2 = '<div class="bd"><div><span>Prodotti ('+sel.qty+' × '+euro(PRICE)+')</span><b>'+euro(sub)+'</b></div><div><span>Spedizione e imballaggio</span><b>'+euro(SHIP)+'</b></div><div class="t"><span>Totale</span><span>'+euro(sub+SHIP)+'</span></div></div>';
@@ -237,6 +269,82 @@ function loadStock(){
   }).catch(function(){});
 }
 renderSel(); loadStock();
+
+
+// ---- GALLERIA + ZOOM ----
+(function(){
+  var g=document.getElementById("gal"), sl=[].slice.call(g.querySelectorAll(".slide")), cnt=g.querySelector(".gc"), i=0;
+  var lb=document.getElementById("lb"), lv=document.getElementById("lbv"), li=document.getElementById("lbi"), ln=document.getElementById("lbn");
+  var list=sl.map(function(x){var im=x.querySelector("img");return {src:im.getAttribute("src"),alt:im.alt}});
+  var specIdx=list.length; list.push({src:"assets/g3.jpg",alt:"Scheda tecnica Filonido modello FLN-001 con dimensioni"});
+  function show(n){ i=(n+sl.length)%sl.length; sl.forEach(function(x,k){x.classList.toggle("on",k===i)}); cnt.textContent=(i+1)+" / "+sl.length; }
+  g.querySelector(".gb.l").onclick=function(e){e.stopPropagation();show(i-1)};
+  g.querySelector(".gb.r").onclick=function(e){e.stopPropagation();show(i+1)};
+  show(0);
+  var sx=null; g.addEventListener("touchstart",function(e){sx=e.touches[0].clientX},{passive:true});
+  g.addEventListener("touchend",function(e){ if(sx===null) return; var d=e.changedTouches[0].clientX-sx; sx=null; if(Math.abs(d)>50){ g._sw=Date.now(); show(i+(d<0?1:-1)); } },{passive:true});
+  sl.forEach(function(x){ x.addEventListener("click",function(){ if(g._sw&&Date.now()-g._sw<400) return; openLb(i); }); });
+  document.querySelectorAll("img.zm").forEach(function(im){ im.addEventListener("click",function(){ openLb(specIdx); }); });
+
+  var cur=0, sc=1, tx=0, ty=0, bw=0, bh=0, MAX=5, pts={}, pd=0, pm=null, moved=false, lastTap=0;
+  function apply(){
+    var vw=lv.clientWidth, vh=lv.clientHeight, w=bw*sc, h=bh*sc;
+    var mx=Math.max(0,(w-vw)/2), my=Math.max(0,(h-vh)/2);
+    tx=Math.max(-mx,Math.min(mx,tx)); ty=Math.max(-my,Math.min(my,ty));
+    li.style.transformOrigin="50% 50%";
+    li.style.transform="translate(-50%,-50%) translate("+tx+"px,"+ty+"px) scale("+sc+")";
+    lv.style.cursor=sc>1?"grab":"zoom-in";
+  }
+  function fit(){
+    var vw=lv.clientWidth, vh=lv.clientHeight, nw=li.naturalWidth||1024, nh=li.naturalHeight||1024, r=Math.min(vw/nw,vh/nh);
+    bw=nw*r; bh=nh*r; li.style.width=bw+"px"; li.style.height=bh+"px"; sc=1; tx=ty=0; apply();
+  }
+  function load(n){ cur=(n+list.length)%list.length; li.onload=fit; li.src=list[cur].src; li.alt=list[cur].alt; ln.textContent=(cur+1)+" / "+list.length; if(li.complete&&li.naturalWidth) fit(); }
+  function openLb(n){ lb.classList.add("open"); document.body.style.overflow="hidden"; load(n); }
+  function closeLb(){ lb.classList.remove("open"); document.body.style.overflow=""; if(cur<sl.length) show(cur); }
+  function zoomAt(f,cx,cy){
+    var ns=Math.max(1,Math.min(MAX,sc*f)); if(ns===sc) return;
+    var r=lv.getBoundingClientRect(), px=cx-(r.left+r.width/2), py=cy-(r.top+r.height/2), k=ns/sc;
+    tx=px-(px-tx)*k; ty=py-(py-ty)*k; sc=ns; apply();
+  }
+  function center(){ var r=lv.getBoundingClientRect(); return [r.left+r.width/2,r.top+r.height/2]; }
+  document.getElementById("lbx").onclick=closeLb;
+  document.getElementById("lbp").onclick=function(e){e.stopPropagation();load(cur-1)};
+  document.getElementById("lbnx").onclick=function(e){e.stopPropagation();load(cur+1)};
+  document.getElementById("zi").onclick=function(){var c=center();zoomAt(1.6,c[0],c[1])};
+  document.getElementById("zo").onclick=function(){var c=center();zoomAt(1/1.6,c[0],c[1])};
+  document.getElementById("zr").onclick=function(){sc=1;tx=ty=0;apply()};
+  document.addEventListener("keydown",function(e){ if(!lb.classList.contains("open")) return; if(e.key==="Escape") closeLb(); else if(e.key==="ArrowLeft") load(cur-1); else if(e.key==="ArrowRight") load(cur+1); else if(e.key==="+") document.getElementById("zi").click(); else if(e.key==="-") document.getElementById("zo").click(); });
+  window.addEventListener("resize",function(){ if(lb.classList.contains("open")) fit(); });
+  lv.addEventListener("wheel",function(e){ e.preventDefault(); zoomAt(e.deltaY<0?1.2:1/1.2,e.clientX,e.clientY); },{passive:false});
+  lv.addEventListener("pointerdown",function(e){
+    if(e.target.closest(".gb")) return;
+    lv.setPointerCapture(e.pointerId); pts[e.pointerId]={x:e.clientX,y:e.clientY};
+    var ids=Object.keys(pts);
+    if(ids.length===1){ moved=false; pm={x:e.clientX,y:e.clientY}; }
+    if(ids.length===2){ var a=pts[ids[0]],b=pts[ids[1]]; pd=Math.hypot(a.x-b.x,a.y-b.y); moved=true; }
+  });
+  lv.addEventListener("pointermove",function(e){
+    if(!pts[e.pointerId]) return;
+    var prev=pts[e.pointerId]; pts[e.pointerId]={x:e.clientX,y:e.clientY};
+    var ids=Object.keys(pts);
+    if(ids.length===2){
+      var a=pts[ids[0]],b=pts[ids[1]], d=Math.hypot(a.x-b.x,a.y-b.y);
+      if(pd) zoomAt(d/pd,(a.x+b.x)/2,(a.y+b.y)/2); pd=d; moved=true;
+    } else if(ids.length===1){
+      if(Math.abs(e.clientX-pm.x)+Math.abs(e.clientY-pm.y)>6) moved=true;
+      if(sc>1){ tx+=e.clientX-prev.x; ty+=e.clientY-prev.y; apply(); }
+    }
+  });
+  function up(e){
+    var had=!!pts[e.pointerId]; delete pts[e.pointerId]; pd=0;
+    if(!had||Object.keys(pts).length||e.type!=="pointerup") return;
+    if(!moved){
+      var t=Date.now(); if(t-lastTap<300){ if(sc>1){sc=1;tx=ty=0;apply();} else zoomAt(2.5,e.clientX,e.clientY); lastTap=0; } else lastTap=t;
+    } else if(sc===1 && pm){ var d=e.clientX-pm.x; if(Math.abs(d)>70 && Math.abs(e.clientY-pm.y)<60) load(cur+(d<0?1:-1)); }
+  }
+  lv.addEventListener("pointerup",up); lv.addEventListener("pointercancel",up);
+})();
 
 // ---- STRIPE CHECKOUT (form incorporato) ----
 var started = false, form = null;
