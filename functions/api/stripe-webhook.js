@@ -25,7 +25,7 @@ export async function onRequestPost({ request, env }) {
     await mail(env, env.OWNER_EMAIL, `Nuovo ordine Filonido: ${qty} x ${NAMES[color] || color}`,
       `${upd.meta.changes ? "" : "ATTENZIONE: magazzino insufficiente per questo ordine. Contatta il cliente o rimborsa da Stripe.\n\n"}${det}\n\nCliente: ${cd.name || ""}\nEmail: ${cd.email || ""}\nIndirizzo di spedizione: ${addr}\n\nPezzi rimasti in magazzino (${NAMES[color] || color}): ${row ? row.qty : "?"}`);
     if (cd.email) await mail(env, cd.email, "Conferma del tuo ordine Filonido",
-      `Ciao ${cd.name || ""},\ngrazie per il tuo ordine! Lo abbiamo ricevuto e lo prepareremo per la spedizione. La consegna è stimata in 1-2 settimane.\n\n${det}\nSpedizione a: ${addr}\n\nPuoi restituire il prodotto entro 30 giorni dalla consegna: maggiori informazioni su https://filonido.com/resi.html\nPer qualsiasi domanda scrivici a support@filonido.com.\n\nFilonido, ogni filo ha un nido.`);
+      `Ciao ${cd.name || ""},\ngrazie per il tuo ordine! Lo abbiamo ricevuto e lo prepareremo per la spedizione. La consegna è stimata in 2-5 giorni lavorativi.\n\n${det}\nSpedizione a: ${addr}\n\nPuoi restituire il prodotto entro 14 giorni dalla consegna: maggiori informazioni su https://filonido.com/resi.html\nPer qualsiasi domanda scrivici a support@filonido.com.\n\nFilonido, ogni filo ha un nido.`);
   } catch (e) { console.error("email error", e); }
   return new Response("ok");
 }
