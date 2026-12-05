@@ -20,7 +20,7 @@ export async function onRequestPost({ request, env }) {
     ui_mode: "form",
     mode,
     line_items: [
-      { price: "price_1UV1R6AcUX6qZXFV2cAjH7DX", quantity: qty },
+      { price: "price_1UgPEOAQzi2vE4IEWWOfSzie", quantity: qty },
       { price_data: { currency: "eur", unit_amount: SHIPPING_CENTS, product_data: { name: "Spedizione e imballaggio" } }, quantity: 1 },
     ],
     billing_address_collection: "required",
