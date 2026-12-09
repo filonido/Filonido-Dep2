@@ -1,0 +1,36 @@
+<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lascia una recensione | Filonido</title><meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="assets/legal.css">
+<style>.card{border:1px solid #D5E5DB;background:#F3F8F4;border-radius:16px;padding:20px}label{display:block;font-weight:700;color:#08261C;margin:14px 0 6px}input,textarea{width:100%;box-sizing:border-box;border:1px solid #BFD3C7;border-radius:10px;padding:12px;font:inherit;background:#fff}textarea{min-height:130px}.stars{display:flex;gap:6px}.stars button{border:0;background:none;font-size:40px;line-height:1;color:#C9D6CE;cursor:pointer;padding:0 2px}.stars button.on{color:#FFB400}.go{margin-top:18px;width:100%;border:0;border-radius:12px;background:#0B6E47;color:#fff;font:800 17px system-ui,sans-serif;padding:16px;cursor:pointer}.go:disabled{opacity:.6}.err{color:#B12704;font-weight:700;margin-top:10px}small{color:#4F6A5D;display:block;margin-top:12px}</style></head><body>
+<header><div><a href="/"><img src="assets/logo.png" alt="Filonido" width="85" height="34"></a></div></header><main>
+<h1>Com’è andata?</h1><p class="up">La tua opinione aiuta chi sta scegliendo.</p>
+<div id="msg" class="card" hidden></div>
+<form id="f" class="card" hidden>
+<label id="sl">Il tuo voto</label><div class="stars" id="stars" role="group" aria-labelledby="sl"></div>
+<label for="t">Titolo (facoltativo)</label><input id="t" maxlength="80">
+<label for="b">La tua recensione</label><textarea id="b" maxlength="1000" required></textarea>
+<label for="n">Nome da mostrare</label><input id="n" maxlength="30" required>
+<div class="err" id="e" role="alert"></div>
+<button class="go" id="go" type="submit">Invia recensione</button>
+<small>Inviando accetti che voto, testo e nome siano pubblicati sul sito dopo la nostra verifica. Maggiori informazioni nella <a href="privacy.html">Privacy Policy</a>.</small>
+</form></main>
+<footer><p>Filonido · <a href="mailto:support@filonido.com">support@filonido.com</a></p><p><a href="/">Home</a> · <a href="privacy.html">Privacy e Cookie</a></p></footer>
+<script>
+(function(){
+  var C=new URLSearchParams(location.search).get("c")||"", f=document.getElementById("f"), msg=document.getElementById("msg"), stars=0, box=document.getElementById("stars");
+  function say(t){msg.textContent=t;msg.hidden=false;f.hidden=true}
+  for(var i=1;i<=5;i++)(function(i){var b=document.createElement("button");b.type="button";b.textContent="★";b.setAttribute("aria-label",i+(i===1?" stella":" stelle"));b.onclick=function(){stars=i;[].forEach.call(box.children,function(x,k){x.classList.toggle("on",k<i)})};box.appendChild(b)})(i);
+  fetch("/api/review?c="+encodeURIComponent(C)).then(function(r){return r.json()}).then(function(s){
+    if(s.state==="ok"){document.getElementById("n").value=s.name||"";f.hidden=false}
+    else if(s.state==="early")say("Potrai lasciare la recensione dal "+new Date(s.unlock*1000).toLocaleDateString("it-IT")+", quando avrai ricevuto il prodotto. Grazie!");
+    else if(s.state==="used")say("Hai già inviato la recensione per questo ordine. Grazie!");
+    else say("Questo link non è valido. Usa il link che trovi nell’email di conferma dell’ordine.");
+  }).catch(function(){say("Errore di connessione. Riprova tra poco.")});
+  f.onsubmit=function(e){e.preventDefault();var er=document.getElementById("e"),go=document.getElementById("go");er.textContent="";
+    if(!stars){er.textContent="Scegli un voto da 1 a 5 stelle.";return}
+    go.disabled=true;
+    fetch("/api/review",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({c:C,stars:stars,title:document.getElementById("t").value,body:document.getElementById("b").value,name:document.getElementById("n").value})})
+    .then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j}})}).then(function(x){
+      if(x.ok)say("Grazie! La tua recensione è stata inviata e verrà pubblicata dopo la nostra verifica.");else{er.textContent=x.j.error||"Errore, riprova.";go.disabled=false}
+    }).catch(function(){er.textContent="Errore di connessione. Riprova.";go.disabled=false});
+  };
+})();
+</script><script src="assets/consent.js" defer></script></body></html>

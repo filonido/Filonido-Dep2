@@ -1,0 +1,20 @@
+<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Approva recensioni</title><meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="assets/legal.css">
+<style>input{border:1px solid #BFD3C7;border-radius:10px;padding:10px;font:inherit}button{border:0;border-radius:10px;padding:10px 14px;font:700 15px system-ui,sans-serif;cursor:pointer;background:#0B6E47;color:#fff;margin:6px 6px 0 0}button.no{background:#B3262E}.r{border:1px solid #D5E5DB;border-radius:12px;padding:12px 14px;margin:10px 0;background:#F3F8F4}.p{border-color:#C9A961;background:#FFF9E8}.s{color:#FFB400}</style></head><body>
+<header><div><img src="assets/logo.png" alt="Filonido" width="85" height="34"></div></header><main>
+<h1>Approva recensioni</h1>
+<p><input id="pw" type="password" placeholder="Password admin"> <button id="go" type="button">Accedi</button></p><p id="m" style="color:#B12704"></p><div id="l"></div></main>
+<script>
+var pw=document.getElementById("pw"),L=document.getElementById("l"),M=document.getElementById("m");
+pw.value=sessionStorage.getItem("fp")||"";
+function H(){return{Authorization:"Bearer "+pw.value,"Content-Type":"application/json"}}
+function load(){M.textContent="";fetch("/api/admin-reviews",{headers:H()}).then(function(r){if(!r.ok)throw 0;sessionStorage.setItem("fp",pw.value);return r.json()}).then(function(a){
+  L.innerHTML="";if(!a.length)L.textContent="Nessuna recensione.";
+  a.forEach(function(r){var d=document.createElement("div");d.className="r"+(r.status==="pending"?" p":"");
+    d.innerHTML='<div><span class="s"></span> <b></b> · <i></i> · <small></small></div><p></p>';
+    d.querySelector(".s").textContent="★".repeat(r.stars)+"☆".repeat(5-r.stars);d.querySelector("b").textContent=r.title||"(senza titolo)";d.querySelector("i").textContent=r.name;
+    d.querySelector("small").textContent={pending:"DA APPROVARE",approved:"pubblicata",rejected:"nascosta"}[r.status];d.querySelector("p").textContent=r.body;
+    function act(a,t,c){var b=document.createElement("button");b.textContent=t;if(c)b.className=c;b.onclick=function(){fetch("/api/admin-reviews",{method:"POST",headers:H(),body:JSON.stringify({id:r.id,action:a})}).then(load)};d.appendChild(b)}
+    if(r.status!=="approved")act("approve","Approva e pubblica");if(r.status!=="rejected")act("reject",r.status==="approved"?"Nascondi":"Rifiuta","no");
+    L.appendChild(d)})}).catch(function(){M.textContent="Password errata o servizio non configurato."})}
+document.getElementById("go").onclick=load;if(pw.value)load();
+</script></body></html>
