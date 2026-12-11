@@ -63,3 +63,4 @@ These parameters were configured in Checkout Studio and are already set correctl
 - Fulfillment: set a webhook for `checkout.session.completed`, or check orders in the Stripe Dashboard.
 
 Resources: https://support.stripe.com and https://docs.stripe.com/mcp
+
