@@ -64,3 +64,4 @@ These parameters were configured in Checkout Studio and are already set correctl
 
 Resources: https://support.stripe.com and https://docs.stripe.com/mcp
 
+
