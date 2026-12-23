@@ -69,24 +69,20 @@ footer img{height:38px;width:auto;margin-bottom:14px}
 footer a{color:#fff}
 .sticky{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:14px;box-shadow:0 -6px 20px rgba(8,38,28,.1)}
 .sticky .p{font-weight:800;font-size:22px;color:var(--navy);line-height:1.1}
-.sticky .p small{display:block;font-size:11px;color:var(--mute);font-weight:700}
 .sticky .btn{flex:1}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn:active{transform:none}}
 .sel{margin:0 0 14px}.sl{font-size:14px;font-weight:700;color:var(--mute);margin:10px 0 6px}.sl b{color:var(--navy)}
-.sw{display:flex;gap:10px;flex-wrap:wrap}.sw button{width:44px;height:44px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px var(--line);cursor:pointer;padding:0}
-.sw button[aria-pressed=true]{box-shadow:0 0 0 3px var(--blue)}
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 4px;text-align:center;font-size:13px;font-weight:700;color:var(--mute)}.tiers div{border:2px solid var(--line);border-radius:12px;background:#fff;padding:8px 4px}.tiers b{display:block;color:var(--navy);font-size:16px}.tiers .on{border-color:var(--blue);background:var(--mint)}
+.cr{display:flex;align-items:center;gap:12px;padding:7px 0;border-bottom:1px solid var(--line)}.cr i{flex:none;width:30px;height:30px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 2px var(--line)}.cr.on i{box-shadow:0 0 0 3px var(--blue)}.cr .n{flex:1;font-weight:800;color:var(--navy);line-height:1.25}.cr .n small{display:block;font-weight:700;font-size:12px;color:var(--mute)}.cr.no i,.cr.no .n{opacity:.5}
+@media(max-width:350px){.cr{gap:8px}.cr .qty button{width:40px}.cr .qty output{min-width:26px}}
+.nudge{margin-top:12px;background:var(--mint);color:var(--blue);font-weight:800;font-size:15px;border-radius:12px;padding:10px 14px}
 .qty{display:inline-flex;align-items:center;border:2px solid var(--line);border-radius:12px;background:#fff}.qty button{width:48px;height:46px;border:0;background:none;font:800 22px system-ui,sans-serif;color:var(--blue);cursor:pointer}.qty button:disabled{color:#B8C2DC;cursor:default}.qty output{min-width:34px;text-align:center;font-weight:800;color:var(--navy)}
 .tot{margin-top:12px;font-weight:800;color:var(--navy);font-size:18px}.tot small{font-weight:700;color:var(--mute);font-size:13px}
-.sw button:disabled{opacity:.4;cursor:not-allowed;color:#fff;font:800 18px system-ui,sans-serif}
 h1,h2{font-family:Georgia,"Times New Roman",serif}h2::after{content:"";display:block;width:44px;height:3px;background:var(--gold);margin-top:8px;border-radius:2px}
 .bd{border:1px solid var(--line);border-radius:14px;background:#fff;padding:4px 16px}.bd div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);color:var(--mute);font-weight:700}.bd b{color:var(--navy)}.bd .t{border:0;font-size:19px;color:var(--navy);font-weight:800}
 
-.xmas{display:inline-block;background:#B3262E;color:#fff;font-weight:800;font-size:12px;letter-spacing:.03em;text-transform:uppercase;padding:4px 10px;border-radius:6px;margin-bottom:8px}
 .pr{display:flex;align-items:baseline;gap:12px}
-.disc{color:#CC0C39;font-weight:300;font-size:34px;line-height:1;letter-spacing:-.02em}
-.disc.sm{font-size:17px;font-weight:700;margin-right:2px}
-.was{font-size:14px;color:var(--mute);margin:6px 0 4px}.was s{color:var(--mute)}
-.sticky .p{flex:0 0 auto}.dsm{color:#CC0C39;font-weight:700}
+.sticky .p{flex:0 0 auto}
 .fewleft{color:#B12704;font-weight:800;font-size:14px;margin:8px 0 0}
 .g{position:relative;border-radius:16px;border:1px solid var(--line);background:#fff;overflow:hidden;touch-action:pan-y}
 .g .slide{display:none;width:100%;cursor:zoom-in}.g .slide.on{display:block}
@@ -114,9 +110,7 @@ h1,h2{font-family:Georgia,"Times New Roman",serif}h2::after{content:"";display:b
 <p class="lead">L’organizer da viaggio per caricabatterie, power bank e cavi. Tessuto resistente all’acqua, scomparti su misura e tutto sempre in ordine.</p>
 <div class="vid"><video src="assets/video.mp4" poster="assets/poster.jpg" muted loop playsinline autoplay preload="metadata" controls></video></div>
 <div class="buy">
-<div class="xmas">🎄 Offerta di Natale</div>
-<div class="pr"><span class="disc">−35%</span><span class="price">€8,99</span></div>
-<div class="was">Prezzo precedente: <s>€13,83</s> · Risparmi €4,84</div>
+<div class="pr"><span class="price">€8,99</span></div>
 <div class="ok">Disponibile</div>
 <ul>
 <li class="t">Tessuto resistente all’acqua</li>
@@ -165,7 +159,7 @@ h1,h2{font-family:Georgia,"Times New Roman",serif}h2::after{content:"";display:b
 <tr><td>Dimensioni</td><td>19 × 12 × 3,5 cm</td></tr>
 <tr><td>Materiale</td><td>Tessuto resistente all’acqua, riciclato</td></tr>
 <tr><td>Consegna</td><td>2-5 giorni lavorativi</td></tr>
-<tr><td>Spedizione e imballaggio</td><td>€3,99 per ordine</td></tr>
+<tr><td>Spedizione e imballaggio</td><td>1 pezzo: €3,99<br>2 pezzi: €1,99<br>Da 3 pezzi: gratis</td></tr>
 <tr><td>Chiusura</td><td>Zip scorrevole</td></tr>
 </table>
 <img class="zm" src="assets/g3.jpg" alt="Scheda tecnica Filonido modello FLN-001 con dimensioni" width="1024" height="1024" loading="lazy" style="margin-top:16px;border-radius:16px;border:1px solid var(--line);width:100%;height:auto;cursor:zoom-in">
@@ -184,9 +178,9 @@ h1,h2{font-family:Georgia,"Times New Roman",serif}h2::after{content:"";display:b
 <details><summary>Quali sono le dimensioni?</summary><p>19 cm di altezza, 12 cm di larghezza e 3,5 cm di spessore.</p></details>
 <details><summary>Come pago? È sicuro?</summary><p>Il pagamento avviene su Stripe, con crittografia di livello bancario. Non vediamo né conserviamo i dati della tua carta.</p></details>
 <details><summary>Posso restituirlo?</summary><p>Sì. Hai 14 giorni dalla consegna per esercitare il diritto di recesso, come previsto dalla legge italiana. Leggi la pagina <a href="resi.html">Resi e Rimborsi</a> o scrivici a support@filonido.com.</p></details>
-<details><summary>Spedite in tutta Italia? Quanto costa?</summary><p>Sì, consegniamo in tutta Italia in 2-5 giorni lavorativi. Spedizione e imballaggio costano €3,99 per ordine e viene mostrata separatamente prima del pagamento.</p></details>
+<details><summary>Spedite in tutta Italia? Quanto costa?</summary><p>Sì, consegniamo in tutta Italia in 2-5 giorni lavorativi. Spedizione e imballaggio costano €3,99 per 1 pezzo e €1,99 per 2 pezzi. Da 3 pezzi in su la spedizione è gratuita, anche con colori diversi. Il costo è mostrato separatamente prima del pagamento.</p></details>
 <details><summary>Di che materiale è fatto?</summary><p>Il tessuto è resistente all’acqua ed è realizzato con materiale riciclato.</p></details>
-<details><summary>Quanti pezzi posso ordinare?</summary><p>Quanti ne vuoi, fino a esaurimento scorte. Scegli colore e quantità prima di pagare.</p></details>
+<details><summary>Quanti pezzi posso ordinare?</summary><p>Quanti ne vuoi, fino a esaurimento scorte. Puoi scegliere anche colori diversi nello stesso ordine.</p></details>
 </div></section>
 
 <section id="ordina"><div class="wrap">
@@ -207,7 +201,7 @@ h1,h2{font-family:Georgia,"Times New Roman",serif}h2::after{content:"";display:b
 <p style="margin-top:12px;font-size:12px">© 2026 Filonido. Tutti i diritti riservati.</p>
 </div></footer>
 
-<div class="sticky"><div class="p">€8,99<small><b class="dsm">−35%</b> <s>€13,83</s></small></div><a class="btn" href="#ordina" data-order>Ordina ora</a></div>
+<div class="sticky"><div class="p">€8,99</div><a class="btn" href="#ordina" data-order>Ordina ora</a></div>
 
 <script>
 // ---- CONFIGURAZIONE ----
@@ -232,40 +226,54 @@ var REVIEWS = [];
   document.getElementById("recensioni").hidden = false;
 })();
 
-// ---- SELEZIONE COLORE E QUANTITÀ ----
-var LOW_STOCK = 10; // mostra «Pochi pezzi rimasti» quando i pezzi del colore scelto sono <= questo numero
-var PRICE = 8.99, MAXQ = Infinity, SHIP = 3.99, STOCK = null;
+// ---- SELEZIONE COLORI E QUANTITÀ ----
+var LOW_STOCK = 10; // mostra «Pochi pezzi rimasti» quando almeno un colore ha pezzi <= questo numero
+var PRICE = 8.99, STOCK = null; // PRICE deve essere uguale al prezzo su Stripe
+// Spedizione per numero di pezzi: uguale a shippingCents() in functions/api/create-checkout-session.js
+function shipFor(n){ return n>=3 ? 0 : n===2 ? 1.99 : 3.99; }
 var COLORS = [["grigio","Grigio","#8C8F96"],["nero","Nero","#1E1E22"],["blu","Blu navy","#1F3A73"],["azzurro","Azzurro","#2E9BE6"],["rosso","Rosso","#B3262E"],["viola","Viola","#6B2F7B"]];
-var sel = {color:"grigio", qty:1};
+var cart = {}; // es. {nero:1, rosso:2}
 function euro(n){ return "€" + n.toFixed(2).replace(".", ","); }
-function maxQ(){ return STOCK ? Math.min(MAXQ, STOCK[sel.color]||0) : MAXQ; }
+function maxQ(c){ return STOCK ? (STOCK[c]||0) : Infinity; }
+function pieces(){ return COLORS.reduce(function(t,c){ return t+(cart[c[0]]||0); }, 0); }
+function total(){ var n = pieces(); return Math.round((PRICE*n+shipFor(n))*100)/100; }
+function nudge(n){
+  if(!n) return "Scegli uno o più colori per ordinare";
+  if(n>=3) return "✓ Spedizione gratuita";
+  if(STOCK && COLORS.every(function(c){ return (cart[c[0]]||0)>=maxQ(c[0]); })) return "";
+  return n===1 ? "Aggiungi 1 pezzo: la spedizione scende a "+euro(shipFor(2)) : "Aggiungi 1 pezzo: la spedizione è gratuita";
+}
 function renderSel(){
   var out = STOCK && COLORS.every(function(c){ return !(STOCK[c[0]]>0); });
   document.querySelectorAll("[data-order]").forEach(function(a){ a.style.display = out ? "none" : ""; });
   if(out){ document.querySelectorAll(".sel").forEach(function(b){ b.innerHTML = '<div class="tot">Prodotto temporaneamente esaurito</div>'; }); return; }
-  var mq = maxQ(), left = STOCK ? STOCK[sel.color] : 0;
-  var nm = COLORS.filter(function(c){return c[0]===sel.color})[0][1];
-  var h = '<div class="sl">Colore: <b>'+nm+'</b>'+'</div><div class="sw">' + COLORS.map(function(c){
-    var no = STOCK && !(STOCK[c[0]]>0);
-    return '<button type="button" data-c="'+c[0]+'" aria-label="'+c[1]+(no?' (esaurito)':'')+'" aria-pressed="'+(c[0]===sel.color)+'" style="background:'+c[2]+'"'+(no?' disabled>✕':'>')+'</button>';
-  }).join("") + '</div><div class="sl">Quantità'+(STOCK?' (disponibili: '+mq+')':'')+'</div>'+(STOCK&&left>0&&left<=LOW_STOCK?'<div class="fewleft">🔥 Pochi pezzi rimasti: affrettati!</div>':'')+'<div class="qty"><button type="button" data-q="-1" aria-label="Diminuisci" '+(sel.qty<=1?"disabled":"")+'>−</button><output>'+sel.qty+'</output><button type="button" data-q="1" aria-label="Aumenta" '+(sel.qty>=mq?"disabled":"")+'>+</button></div>';
-  var sub = PRICE*sel.qty;
-  var t1 = '<div class="tot">Prodotti: '+euro(sub)+'</div>';
-  var t2 = '<div class="bd"><div><span>Prodotti ('+sel.qty+' × '+euro(PRICE)+')</span><b>'+euro(sub)+'</b></div><div><span>Spedizione e imballaggio</span><b>'+euro(SHIP)+'</b></div><div class="t"><span>Totale</span><span>'+euro(sub+SHIP)+'</span></div></div>';
+  var n = pieces(), sub = PRICE*n, ship = shipFor(n), msg = nudge(n);
+  var low = STOCK && COLORS.some(function(c){ return STOCK[c[0]]>0 && STOCK[c[0]]<=LOW_STOCK; });
+  var h = '<div class="sl">Spedizione e imballaggio</div><div class="tiers">' + [[1,"1 pezzo"],[2,"2 pezzi"],[3,"Da 3 pezzi"]].map(function(t){
+    return '<div'+(Math.min(n,3)===t[0]?' class="on"':'')+'>'+t[1]+'<b>'+(shipFor(t[0])?euro(shipFor(t[0])):"Gratis")+'</b></div>';
+  }).join("") + '</div><div class="sl">Scegli i colori, anche diversi</div>' + COLORS.map(function(c){
+    var k = c[0], q = cart[k]||0, no = STOCK && !(STOCK[k]>0);
+    return '<div class="cr'+(q?' on':'')+(no?' no':'')+'"><i style="background:'+c[2]+'"></i><span class="n">'+c[1]+(STOCK?'<small>'+(no?'Esaurito':'Disponibili: '+STOCK[k])+'</small>':'')+'</span>'
+      +'<div class="qty"><button type="button" data-c="'+k+'" data-q="-1" aria-label="Togli un pezzo '+c[1]+'"'+(q<=0?' disabled':'')+'>−</button><output aria-label="Pezzi '+c[1]+'">'+q+'</output><button type="button" data-c="'+k+'" data-q="1" aria-label="Aggiungi un pezzo '+c[1]+'"'+(q>=maxQ(k)?' disabled':'')+'>+</button></div></div>';
+  }).join("") + (low?'<div class="fewleft">🔥 Pochi pezzi rimasti: affrettati!</div>':'') + (msg?'<div class="nudge">'+msg+'</div>':'');
+  var t1 = n ? '<div class="tot">Totale: '+euro(total())+' <small>('+(ship?'spedizione '+euro(ship)+' inclusa':'spedizione gratuita')+')</small></div>' : '';
+  var t2 = n ? '<div class="bd" style="margin-top:12px"><div><span>Prodotti ('+n+' × '+euro(PRICE)+')</span><b>'+euro(sub)+'</b></div><div><span>Spedizione e imballaggio</span><b>'+(ship?euro(ship):'Gratis')+'</b></div><div class="t"><span>Totale</span><span>'+euro(total())+'</span></div></div>' : '';
   document.querySelectorAll(".sel").forEach(function(b){ b.innerHTML = h + (b.hasAttribute("data-bd") ? t2 : t1); });
 }
+function clampCart(){ COLORS.forEach(function(c){ cart[c[0]] = Math.max(0, Math.min(cart[c[0]]||0, maxQ(c[0]))); }); }
 document.addEventListener("click", function(e){
-  var b = e.target.closest("[data-c],[data-q]"); if(!b) return;
-  if(b.dataset.c) sel.color = b.dataset.c; else sel.qty += parseInt(b.dataset.q,10);
-  sel.qty = Math.max(1, Math.min(sel.qty, maxQ() || 1));
-  renderSel(); if(started) restartCheckout();
+  var b = e.target.closest("[data-q]"); if(!b) return;
+  var box = b.closest(".sel"), c = b.dataset.c, d = b.dataset.q;
+  cart[c] = (cart[c]||0) + parseInt(d,10);
+  clampCart(); renderSel();
+  // renderSel ricrea i pulsanti: rimette il focus su quello premuto (o sull'altro, se ora è disattivato)
+  var f = box.querySelector('[data-c="'+c+'"][data-q="'+d+'"]:not(:disabled)') || box.querySelector('[data-c="'+c+'"]:not(:disabled)');
+  if(f) f.focus({preventScroll:true});
+  if(wanted) restartCheckout();
 });
 function loadStock(){
   return fetch("/api/stock", {cache:"no-store"}).then(function(r){ return r.json(); }).then(function(s){
-    STOCK = s;
-    if(!(STOCK[sel.color]>0)){ var f = COLORS.filter(function(c){ return STOCK[c[0]]>0; })[0]; if(f) sel.color = f[0]; }
-    sel.qty = Math.max(1, Math.min(sel.qty, maxQ() || 1));
-    renderSel();
+    STOCK = s; clampCart(); renderSel();
   }).catch(function(){});
 }
 renderSel(); loadStock();
@@ -348,46 +356,64 @@ renderSel(); loadStock();
 
 // ---- STRIPE CHECKOUT (form incorporato) ----
 var started = false, form = null, icSent = false;
+var wanted = false; // il cliente ha premuto «Ordina ora»: da qui il modulo segue i pezzi scelti
+var gen = 0, timer = null; // gen cambia a ogni modifica: ignora le risposte di una scelta superata
 var PRODUCT = {content_ids: ["FLN-001"], content_type: "product", content_name: "Organizer da viaggio Filonido"};
 document.addEventListener("DOMContentLoaded", function(){
   if(window.flnTrack) flnTrack("ViewContent", Object.assign({value: PRICE, currency: "EUR"}, PRODUCT));
 });
-document.addEventListener("fln-revoke", function(){ if(started) restartCheckout(); }); // consenso revocato: nuova sessione senza dati Meta
+document.addEventListener("fln-revoke", function(){ if(wanted) restartCheckout(); }); // consenso revocato: nuova sessione senza dati Meta
 var appearance = {"theme":"stripe","labels":"auto","inputs":"spaced","variables":{"borderRadius":"4px","colorBackground":"#ffffff","colorDanger":"#df1b41","colorPrimary":"#0570de","colorSuccess":"#00c853","colorText":"#30313d","fontFamily":"default","fontSizeBase":"16px","spacingUnit":"4px"}};
 
 function restartCheckout(){
+  // toglie subito il modulo vecchio, poi aspetta che il cliente finisca di scegliere
+  gen++; clearTimeout(timer);
   try{ if(form && form.destroy) form.destroy(); }catch(e){}
+  form = null; started = false;
   document.getElementById("checkout-form").innerHTML = "";
-  started = false; startCheckout();
+  document.getElementById("err").hidden = true;
+  timer = setTimeout(startCheckout, 700);
 }
 async function startCheckout(){
-  if(started) return; started = true;
+  wanted = true; clearTimeout(timer);
+  var n = pieces();
+  if(started || !n) return; started = true;
+  var my = ++gen, status = 0, due = Math.round(total()*100), items = {};
+  COLORS.forEach(function(c){ if(cart[c[0]]>0) items[c[0]] = cart[c[0]]; });
   document.getElementById("err").hidden = true;
   try{
     if(window.flnTrack && !icSent){ // una sola volta, non a ogni cambio di colore o quantità
       icSent = true;
-      flnTrack("InitiateCheckout", Object.assign({value: Math.round((PRICE*sel.qty+SHIP)*100)/100, currency: "EUR", num_items: sel.qty}, PRODUCT));
+      flnTrack("InitiateCheckout", Object.assign({value: total(), currency: "EUR", num_items: n}, PRODUCT));
     }
     var meta = window.flnSignals ? flnSignals() : null; // null senza consenso
     var stripe = Stripe(STRIPE_PUBLISHABLE_KEY);
-    var clientSecret = fetch("/api/create-checkout-session", {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({color: sel.color, qty: sel.qty, meta: meta})})
-      .then(function(r){ if(!r.ok) throw new Error(String(r.status)); return r.json(); })
-      .then(function(j){ return j.client_secret; });
+    var clientSecret = fetch("/api/create-checkout-session", {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({items: items, meta: meta})})
+      .then(function(r){ status = r.status; if(!r.ok) throw new Error(String(r.status)); return r.json(); })
+      .then(function(j){
+        // il totale di Stripe deve essere quello mostrato in pagina, altrimenti niente pagamento
+        if(j.amount_total !== due) throw new Error("amount_mismatch " + j.amount_total + " / " + due);
+        return j.client_secret;
+      });
     var checkout = stripe.initCheckoutFormSdk({clientSecret: clientSecret, appearance: appearance});
     form = checkout.createForm({layout:"expanded"});
     form.mount("#checkout-form");
-    var res = await checkout.loadActions();
-    if(res.type === "success"){
-      form.on("confirm", async function(event){
-        try{ await res.actions.confirm({formConfirmEvent: event}); }
-        catch(e){ console.error("Payment confirmation error:", e); }
-      });
-    }
+    var f = form, res = await checkout.loadActions();
+    if(my !== gen) return;
+    if(res.type !== "success") throw (res.error || new Error("checkout"));
+    f.on("confirm", async function(event){
+      try{ await res.actions.confirm({formConfirmEvent: event}); }
+      catch(e){ console.error("Payment confirmation error:", e); }
+    });
   }catch(e){
+    if(my !== gen) return;
+    console.error("Checkout error:", e);
     started = false;
+    try{ if(form && form.destroy) form.destroy(); }catch(x){}
+    form = null; document.getElementById("checkout-form").innerHTML = "";
     var el = document.getElementById("err");
-    el.textContent = e.message === "409" ? "Questo colore o questa quantità non è più disponibile. Scegli un’altra opzione." : "Non riusciamo a caricare il pagamento. Ricarica la pagina o scrivici a support@filonido.com.";
-    if(e.message === "409") loadStock();
+    el.textContent = status === 409 ? "Alcuni pezzi non sono più disponibili. Controlla le quantità aggiornate qui sopra e premi di nuovo «Ordina ora»." : "Non riusciamo a caricare il pagamento. Ricarica la pagina o scrivici a support@filonido.com.";
+    if(status === 409) loadStock();
     el.hidden = false;
   }
 }

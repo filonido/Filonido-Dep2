@@ -11,19 +11,26 @@ export async function onRequestPost({ request, env, waitUntil }) {
   const s = ev.data && ev.data.object;
   if (ev.type !== "checkout.session.completed" || s.payment_status !== "paid") return new Response("ignored");
 
-  const color = (s.metadata && s.metadata.color) || "", qty = parseInt(s.metadata && s.metadata.qty, 10) || 1;
-  const ins = await env.DB.prepare("INSERT OR IGNORE INTO orders (session_id, color, qty) VALUES (?, ?, ?)").bind(s.id, color, qty).run();
-  if (!ins.meta.changes) return new Response("duplicate"); // evento già elaborato
+  const m = s.metadata || {};
+  // items = "nero:1,rosso:2". Senza items è un ordine iniziato prima dei colori misti: un colore, spedizione 3,99 €.
+  const items = m.items ? m.items.split(",").map(x => x.split(":")).map(([c, q]) => [c, parseInt(q, 10)]) : [[m.color || "", parseInt(m.qty, 10) || 1]];
+  const qty = items.reduce((t, [, q]) => t + q, 0);
+  const ship = m.items ? parseInt(m.shipping_cents, 10) : 399;
+  const label = items.map(([c, q]) => `${q} x ${NAMES[c] || c}`).join(", ");
+  if (!(await saveOrder(env, s.id, items, qty))) return new Response("duplicate"); // evento già elaborato
   // in background: un errore di Meta non deve toccare ordine, magazzino o email
   waitUntil(metaPurchase(env, s, qty, ev.created).catch(e => console.error("Meta CAPI error", e)));
-  const upd = await env.DB.prepare("UPDATE stock SET qty = qty - ? WHERE color = ? AND qty >= ?").bind(qty, color, qty).run();
-  const row = await env.DB.prepare("SELECT qty FROM stock WHERE color = ?").bind(color).first();
+  const upd = await env.DB.batch(items.map(([c, q]) => env.DB.prepare("UPDATE stock SET qty = qty - ? WHERE color = ? AND qty >= ?").bind(q, c, q)));
+  const short = items.filter((_, i) => !upd[i].meta.changes).map(([c]) => NAMES[c] || c);
+  const { results } = await env.DB.prepare("SELECT color, qty FROM stock").all();
+  const left = Object.fromEntries(results.map(r => [r.color, r.qty]));
 
   const sh = (s.collected_information && s.collected_information.shipping_details) || s.shipping_details || {};
   const cd = s.customer_details || {}, a = sh.address || cd.address || {};
   const addr = [sh.name || cd.name, a.line1, a.line2, [a.postal_code, a.city, a.state].filter(Boolean).join(" "), a.country].filter(Boolean).join(", ");
-  const total = (s.amount_total / 100).toFixed(2).replace(".", ",") + " €";
-  const det = `Prodotto: Organizer da viaggio Filonido FLN-001\nColore: ${NAMES[color] || color}\nQuantità: ${qty}\nSpedizione e imballaggio: 3,99 €\nTotale pagato (spedizione e imballaggio inclusi): ${total}\nOrdine: ${s.id}`;
+  const eur = c => (c / 100).toFixed(2).replace(".", ",") + " €";
+  const total = eur(s.amount_total);
+  const det = `Prodotto: Organizer da viaggio Filonido FLN-001\n${items.length > 1 ? "Colori" : "Colore"}: ${label}\nPezzi totali: ${qty}\nSpedizione e imballaggio: ${ship ? eur(ship) : "gratuita"}\nTotale pagato (spedizione e imballaggio inclusi): ${total}\nOrdine: ${s.id}`;
 
   let reviewTxt = "";
   try { // link personale per la recensione (solo clienti che hanno pagato)
@@ -35,8 +42,8 @@ export async function onRequestPost({ request, env, waitUntil }) {
   } catch (e) { console.error("review token", e); }
 
   try {
-    await mail(env, env.OWNER_EMAIL, `Nuovo ordine Filonido: ${qty} x ${NAMES[color] || color}`,
-      `${upd.meta.changes ? "" : "ATTENZIONE: magazzino insufficiente per questo ordine. Contatta il cliente o rimborsa da Stripe.\n\n"}${det}\n\nCliente: ${cd.name || ""}\nEmail: ${cd.email || ""}\nTelefono: ${cd.phone || "non fornito"}\nIndirizzo di spedizione: ${addr}\n\nPezzi rimasti in magazzino (${NAMES[color] || color}): ${row ? row.qty : "?"}`);
+    await mail(env, env.OWNER_EMAIL, `Nuovo ordine Filonido: ${label}`,
+      `${short.length ? `ATTENZIONE: magazzino insufficiente per questo ordine (${short.join(", ")}). Contatta il cliente o rimborsa da Stripe.\n\n` : ""}${det}\n\nCliente: ${cd.name || ""}\nEmail: ${cd.email || ""}\nTelefono: ${cd.phone || "non fornito"}\nIndirizzo di spedizione: ${addr}\n\nPezzi rimasti in magazzino: ${items.map(([c]) => `${NAMES[c] || c} ${left[c] ?? "?"}`).join(", ")}`);
     if (cd.email) await mail(env, cd.email, "Conferma del tuo ordine Filonido",
       `Ciao ${cd.name || ""},\ngrazie per il tuo ordine! Lo abbiamo ricevuto e lo prepareremo per la spedizione. La consegna è stimata in 2-5 giorni lavorativi.\n\n${det}\nSpedizione a: ${addr}\n\nPuoi restituire il prodotto entro 14 giorni dalla consegna: maggiori informazioni su https://filonido.com/resi.html\nPer qualsiasi domanda scrivici a support@filonido.com.\n\nFilonido, ogni filo ha un nido.`);
     // email separata per la recensione, programmata dopo la consegna (default: 8 giorni dopo l'ordine, max 30)
@@ -48,6 +55,16 @@ export async function onRequestPost({ request, env, waitUntil }) {
     }
   } catch (e) { console.error("email error", e); }
   return new Response("ok");
+}
+
+// Registra l'ordine una sola volta. false = già registrato.
+// Un colore: "nero". Colori misti: "nero:1,rosso:2"; se la tabella non accetta questo testo, salva il primo colore.
+async function saveOrder(env, id, items, qty) {
+  const put = async color => (await env.DB.prepare("INSERT OR IGNORE INTO orders (session_id, color, qty) VALUES (?, ?, ?)").bind(id, color, qty).run()).meta.changes > 0;
+  if (items.length === 1) return put(items[0][0]);
+  try { if (await put(items.map(([c, q]) => `${c}:${q}`).join(","))) return true; } catch (e) { console.error("orders", e); }
+  if (await env.DB.prepare("SELECT 1 AS x FROM orders WHERE session_id = ?").bind(id).first()) return false;
+  return put(items[0][0]);
 }
 
 // Evento Purchase alla Conversions API di Meta, solo con il consenso al marketing.
