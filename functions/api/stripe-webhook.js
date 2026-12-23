@@ -1,8 +1,10 @@
 // POST /api/stripe-webhook: a pagamento riuscito scala il magazzino e invia le email.
-// Binding D1: DB. Variabili: STRIPE_WEBHOOK_SECRET, RESEND_API_KEY, OWNER_EMAIL
+// Binding D1: DB. Variabili: STRIPE_WEBHOOK_SECRET, RESEND_API_KEY, OWNER_EMAIL,
+//   META_ACCESS_TOKEN (secret, token della Conversions API: senza, nessun evento viene inviato a Meta)
+const PIXEL_ID = "4752623035063687";
 const NAMES = { grigio: "Grigio", nero: "Nero", blu: "Blu navy", azzurro: "Azzurro", rosso: "Rosso", viola: "Viola" };
 
-export async function onRequestPost({ request, env }) {
+export async function onRequestPost({ request, env, waitUntil }) {
   const raw = await request.text();
   if (!(await verify(raw, request.headers.get("stripe-signature"), env.STRIPE_WEBHOOK_SECRET))) return new Response("bad signature", { status: 400 });
   const ev = JSON.parse(raw);
@@ -12,6 +14,8 @@ export async function onRequestPost({ request, env }) {
   const color = (s.metadata && s.metadata.color) || "", qty = parseInt(s.metadata && s.metadata.qty, 10) || 1;
   const ins = await env.DB.prepare("INSERT OR IGNORE INTO orders (session_id, color, qty) VALUES (?, ?, ?)").bind(s.id, color, qty).run();
   if (!ins.meta.changes) return new Response("duplicate"); // evento già elaborato
+  // in background: un errore di Meta non deve toccare ordine, magazzino o email
+  waitUntil(metaPurchase(env, s, qty, ev.created).catch(e => console.error("Meta CAPI error", e)));
   const upd = await env.DB.prepare("UPDATE stock SET qty = qty - ? WHERE color = ? AND qty >= ?").bind(qty, color, qty).run();
   const row = await env.DB.prepare("SELECT qty FROM stock WHERE color = ?").bind(color).first();
 
@@ -44,6 +48,49 @@ export async function onRequestPost({ request, env }) {
     }
   } catch (e) { console.error("email error", e); }
   return new Response("ok");
+}
+
+// Evento Purchase alla Conversions API di Meta, solo con il consenso al marketing.
+// event_id = ID della sessione, uguale all'eventID del Pixel in grazie.html (niente doppi conteggi).
+async function metaPurchase(env, s, qty, created) {
+  const m = s.metadata || {};
+  if (m.meta_consent !== "yes" || !env.META_ACCESS_TOKEN) return;
+  const cd = s.customer_details || {}, a = cd.address || {};
+  const nm = (cd.name || "").trim().toLowerCase().split(/\s+/).map(x => x.replace(/[^\p{L}]/gu, "")).filter(Boolean);
+  const user_data = {};
+  const add = async (k, v) => { if (v) user_data[k] = [await sha256(v)]; };
+  await add("em", (cd.email || "").trim().toLowerCase());
+  await add("ph", (cd.phone || "").replace(/\D/g, "").replace(/^0+/, ""));
+  await add("fn", nm[0]);
+  await add("ln", nm.length > 1 ? nm[nm.length - 1] : "");
+  await add("ct", (a.city || "").toLowerCase().replace(/[^\p{L}]/gu, ""));
+  await add("zp", (a.postal_code || "").trim().toLowerCase());
+  await add("country", (a.country || "").toLowerCase());
+  if (m.meta_ip) user_data.client_ip_address = m.meta_ip;
+  if (m.meta_ua) user_data.client_user_agent = m.meta_ua;
+  if (m.meta_fbp) user_data.fbp = m.meta_fbp;
+  if (m.meta_fbc) user_data.fbc = m.meta_fbc;
+
+  const r = await fetch(`https://graph.facebook.com/v26.0/${PIXEL_ID}/events`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Authorization: `Bearer ${env.META_ACCESS_TOKEN}` },
+    body: JSON.stringify({ data: [{
+      event_name: "Purchase",
+      event_time: created,
+      event_id: s.id,
+      event_source_url: "https://filonido.com/grazie",
+      action_source: "website",
+      user_data,
+      custom_data: { currency: (s.currency || "eur").toUpperCase(), value: s.amount_total / 100, content_ids: ["FLN-001"], content_type: "product", num_items: qty, order_id: s.id },
+    }] }),
+    signal: AbortSignal.timeout(10000),
+  });
+  if (r.ok) console.log("Meta CAPI ok", s.id); else console.error("Meta CAPI error", r.status, await r.text());
+}
+
+async function sha256(v) {
+  const h = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(v));
+  return [...new Uint8Array(h)].map(b => b.toString(16).padStart(2, "0")).join("");
 }
 
 async function mail(env, to, subject, text, scheduledAt) {

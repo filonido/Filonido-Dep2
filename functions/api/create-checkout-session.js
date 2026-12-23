@@ -15,6 +15,18 @@ export async function onRequestPost({ request, env }) {
   const row = await env.DB.prepare("SELECT qty FROM stock WHERE color = ?").bind(color).first();
   if (!row || row.qty < qty) return new Response(JSON.stringify({ error: "sold_out" }), { status: 409, headers: h });
 
+  // Dati per l'evento Purchase lato server: presenti solo se il cliente ha accettato il marketing.
+  // Ogni valore dei metadata Stripe ha un limite di 500 caratteri.
+  const metaData = {};
+  if (body.meta && typeof body.meta === "object") {
+    const put = (k, v) => { if (typeof v === "string" && v && v.length <= 500) metaData[k] = v; };
+    metaData.meta_consent = "yes";
+    put("meta_fbp", body.meta.fbp);
+    put("meta_fbc", body.meta.fbc);
+    put("meta_ip", request.headers.get("CF-Connecting-IP"));
+    put("meta_ua", (request.headers.get("User-Agent") || "").slice(0, 500));
+  }
+
   const mode = "payment"; // pagamento singolo
   const params = {
     ui_mode: "form",
@@ -31,7 +43,7 @@ export async function onRequestPost({ request, env }) {
     name_collection: { individual: { enabled: true } },
     integration_identifier: "custom_embedded_web_0002",
     return_url: `${env.DOMAIN}/grazie.html?session_id={CHECKOUT_SESSION_ID}`,
-    metadata: { colore: COLORS[color], color, qty: String(qty) },
+    metadata: { colore: COLORS[color], color, qty: String(qty), ...metaData },
     payment_intent_data: { metadata: { colore: COLORS[color], color, qty: String(qty) } },
   };
 
