@@ -347,7 +347,12 @@ renderSel(); loadStock();
 })();
 
 // ---- STRIPE CHECKOUT (form incorporato) ----
-var started = false, form = null;
+var started = false, form = null, icSent = false;
+var PRODUCT = {content_ids: ["FLN-001"], content_type: "product", content_name: "Organizer da viaggio Filonido"};
+document.addEventListener("DOMContentLoaded", function(){
+  if(window.flnTrack) flnTrack("ViewContent", Object.assign({value: PRICE, currency: "EUR"}, PRODUCT));
+});
+document.addEventListener("fln-revoke", function(){ if(started) restartCheckout(); }); // consenso revocato: nuova sessione senza dati Meta
 var appearance = {"theme":"stripe","labels":"auto","inputs":"spaced","variables":{"borderRadius":"4px","colorBackground":"#ffffff","colorDanger":"#df1b41","colorPrimary":"#0570de","colorSuccess":"#00c853","colorText":"#30313d","fontFamily":"default","fontSizeBase":"16px","spacingUnit":"4px"}};
 
 function restartCheckout(){
@@ -359,10 +364,13 @@ async function startCheckout(){
   if(started) return; started = true;
   document.getElementById("err").hidden = true;
   try{
-    try{ localStorage.setItem("fln_order", JSON.stringify({value: Math.round((PRICE*sel.qty+SHIP)*100)/100})); }catch(e){}
-    if(window.flnTrack) flnTrack("InitiateCheckout", {value: Math.round((PRICE*sel.qty+SHIP)*100)/100, currency: "EUR"});
+    if(window.flnTrack && !icSent){ // una sola volta, non a ogni cambio di colore o quantità
+      icSent = true;
+      flnTrack("InitiateCheckout", Object.assign({value: Math.round((PRICE*sel.qty+SHIP)*100)/100, currency: "EUR", num_items: sel.qty}, PRODUCT));
+    }
+    var meta = window.flnSignals ? flnSignals() : null; // null senza consenso
     var stripe = Stripe(STRIPE_PUBLISHABLE_KEY);
-    var clientSecret = fetch("/api/create-checkout-session", {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify(sel)})
+    var clientSecret = fetch("/api/create-checkout-session", {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({color: sel.color, qty: sel.qty, meta: meta})})
       .then(function(r){ if(!r.ok) throw new Error(String(r.status)); return r.json(); })
       .then(function(j){ return j.client_secret; });
     var checkout = stripe.initCheckoutFormSdk({clientSecret: clientSecret, appearance: appearance});
@@ -384,7 +392,7 @@ async function startCheckout(){
   }
 }
 document.querySelectorAll("[data-order]").forEach(function(a){ a.addEventListener("click", startCheckout); });
-if(location.hash === "#ordina") startCheckout();
+if(location.hash === "#ordina") document.addEventListener("DOMContentLoaded", startCheckout); // dopo consent.js
 </script>
 <script src="assets/reviews.js" defer></script>
 </body>

@@ -2,5 +2,17 @@
 <style>body{font:500 17px/1.6 system-ui,sans-serif;background:#F3F8F4;color:#12261D;display:grid;place-items:center;min-height:100vh;margin:0;padding:24px;text-align:center}main{max-width:420px}h1{color:#08261C}a{display:inline-block;margin-top:16px;background:#0B6E47;color:#fff;padding:14px 22px;border-radius:12px;text-decoration:none;font-weight:800}</style></head>
 <body><main><h1>Grazie per il tuo ordine!</h1><p>Riceverai una conferma via email. Per qualsiasi dubbio scrivici a <b>support@filonido.com</b>.</p><p><b>Ogni filo ha un nido.</b></p><a href="/">Torna al sito</a></main>
 <script src="assets/consent.js" defer></script>
-<script>window.addEventListener("load",function(){try{var o=JSON.parse(localStorage.getItem("fln_order")||"null");if(o&&window.flnTrack){flnTrack("Purchase",{value:o.value,currency:"EUR"});localStorage.removeItem("fln_order")}}catch(e){}})</script>
+<script>
+// Acquisto: solo se Stripe conferma il pagamento. L'eventID è l'ID della sessione,
+// uguale a quello inviato dal server, così Meta conta l'ordine una volta sola.
+window.addEventListener("load",function(){
+  var id=new URLSearchParams(location.search).get("session_id"),done=null;
+  try{done=localStorage.getItem("fln_sent")}catch(e){}
+  if(!id||id===done||!window.flnTrack) return;
+  fetch("/api/order-status?session_id="+encodeURIComponent(id)).then(function(r){return r.json()}).then(function(o){
+    if(!o.paid) return;
+    flnTrack("Purchase",{value:o.value,currency:"EUR",content_ids:["FLN-001"],content_type:"product",num_items:o.qty},id);
+    if(flnConsent()) try{localStorage.setItem("fln_sent",id)}catch(e){}
+  }).catch(function(){});
+});</script>
 </body></html>
